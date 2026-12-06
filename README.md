@@ -17,6 +17,12 @@ Crypto market dashboard built with React and TypeScript: Binance WebSocket data,
 - [前端分析线程](src/workers/)
 <!-- END project-discovery -->
 
+## 第一次动手
+
+1. 运行 `npm ci` 和 `npm run dev`，打开终端打印的本地地址。
+2. 首先对比总览和 `/whale-tracker`。只有某个面板空时，在 Network 查看该模块的请求和响应状态。一并记录交易对、时间范围和数据源。
+3. 静态 Vite 页面与部署端 API 的检查分开做。涉及供应商凭据时，核对部署环境对应的服务端变量；浏览器间接查看 HTTP 状态时保留路径和状态码即可。路由入口在 [App.tsx](src/App.tsx)。
+
 ## 在线体验
 
 - [打开线上工作台](https://signal-atlas-nemo.vercel.app/)
