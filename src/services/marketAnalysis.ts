@@ -220,21 +220,30 @@ export function formatFundingRate(value: number): string {
   return `${value >= 0 ? "+" : ""}${value.toFixed(3)}%`;
 }
 
+const wholeDollarFormatter = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 0
+});
+const fractionalDollarFormatter = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
+const compactFormatter = new Intl.NumberFormat("en-US", {
+  notation: "compact",
+  maximumFractionDigits: 2
+});
+
 export function formatCurrency(value: number): string {
-  const digits = value >= 10000 ? 0 : 2;
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits
-  }).format(value);
+  const formatter = value >= 10000 ? wholeDollarFormatter : fractionalDollarFormatter;
+  return formatter.format(value);
 }
 
 export function formatCompact(value: number): string {
-  return new Intl.NumberFormat("en-US", {
-    notation: "compact",
-    maximumFractionDigits: 2
-  }).format(value);
+  return compactFormatter.format(value);
 }
 
 function hasManualMetric(value: number | null | undefined): value is number {
