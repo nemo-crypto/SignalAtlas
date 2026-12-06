@@ -24,6 +24,12 @@ Crypto market dashboard built with React and TypeScript: Binance WebSocket data,
 
 [App.tsx](src/App.tsx)
 
+### 观察行情快照与实时更新先后顺序
+
+运行 `node --test tests/header-snapshot-order.test.mjs`，再打开用例查看如何控制两次请求的完成顺序。
+
+较晚返回的旧请求不能覆盖重连后拿到的新快照。对照用例标出请求发出与完成的不同顺序。 [查看相关代码或说明](tests/header-snapshot-order.test.mjs)
+
 ## 在线体验
 
 - [打开线上工作台](https://signal-atlas-nemo.vercel.app/)
